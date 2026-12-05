@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   deploy-shiny:
-    runs-on: macos-latest
+    runs-on: ubuntu-22.04
 
     steps:
 
