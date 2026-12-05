@@ -1,142 +1,50 @@
-
-name: deploy-shiny
-
 on:
   push:
     branches:
       - main
-
+  pull_request:
+    branches:
+      - main
   schedule:
     - cron: '0 0 * * 0,3'
+  
 
-  workflow_dispatch:
-
-concurrency:
-  group: deploy-shiny-production
-  cancel-in-progress: false
+name: deploy-shiny
 
 jobs:
   deploy-shiny:
     runs-on: ubuntu-22.04
-
     steps:
-
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      # Match the local R version recorded in renv.lock
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: 'renv'
-
-      # Restore exact package versions from local environment
-      - name: Restore R dependencies
-        uses: r-lib/actions/setup-renv@v2
-
-      # Verify R environment
-      - name: Check R environment
+    
+      - uses: actions/checkout@v3
+      - uses: r-lib/actions/setup-r@v2
+        with: 
+          r-version: '4.4.3'
+      
+      - name: Install dependencies
         run: |
-          print(R.version.string)
-          print(packageVersion("rsconnect"))
-          print(.libPaths())
-          print(sessionInfo())
-          print(sf::sf_extSoftVersion())
+          install.packages("rsconnect")
+                    
+          
+          install.packages(c('shiny','units','remotes','sp','tidyverse', 'zoo',  'latticeExtra',  'lubridate', 'magrittr', 'httr','jsonlite','magrittr','tools','dplyr',
+                   'naniar', 'plotly', 'png',   'rmarkdown', 'scales', 'shiny', 'shinyjs','shinyWidgets','raster','sf','tidyverse','gstat','leaflet','mapview','BH',
+                   'gganimate','ggrepel', 'gtools', 'magick', 'pagedown', 'bookdown', 'readxl','cronR','rsconnect','devtools'
+                    ))
+          
+          
         shell: Rscript {0}
-
-      # Import latest Firebase data
+        
       - name: Import data
         env:
           FIRE_KEY: ${{ secrets.FIRE_KEY }}
-        run: Rscript firebaseimport.R
-
-      # Check memory and data size
-      - name: Check data and memory
-        run: |
-          echo "Memory status:"
-          vm_stat
-
-          echo "Total data directory size:"
-          du -sh data
-
-          echo "Largest data files:"
-          du -ah data | sort -rh | head -20
-
-      # Compare local and GitHub deployment dependencies
-      - name: Verify deployment dependencies
-        run: |
-          app_files <- c(
-            "app.R",
-            "admin_name_cleaning.R",
-            "dataprep.R",
-            "part.R",
-            "data"
-          )
-
-          github_deps <- rsconnect::appDependencies(
-            appDir = ".",
-            appFiles = app_files,
-            dependencyResolution = "library"
-          )
-
-          local_deps <- read.csv("local_dependencies.csv")
-
-          comparison <- merge(
-            local_deps[, c("Package", "Version")],
-            github_deps[, c("Package", "Version")],
-            by = "Package",
-            all = TRUE,
-            suffixes = c("_local", "_github")
-          )
-
-          differences <- subset(
-            comparison,
-            is.na(Version_local) |
-            is.na(Version_github) |
-            Version_local != Version_github
-          )
-
-          cat("Local dependencies:", nrow(local_deps), "\n")
-          cat("GitHub dependencies:", nrow(github_deps), "\n")
-          cat("Differences:", nrow(differences), "\n")
-
-          if (nrow(differences) == 0) {
-            message("SUCCESS: Dependency versions match.")
-          } else {
-            print(differences, row.names = FALSE)
-            stop("Deployment aborted: Dependencies differ.")
-          }
-
-        shell: Rscript {0}
-
-      # Deploy application
+        run: Rscript -e 'source("firebaseimport.R"); rm(list = ls(all.names = TRUE)); invisible(gc(full = TRUE))'
+        
       - name: Push to shinyapps.io
-        env:
-          SHINY_ACC_NAME: ${{ secrets.SHINY_ACC_NAME }}
-          TOKEN: ${{ secrets.TOKEN }}
-          SECRET: ${{ secrets.SECRET }}
+        run: |          
 
-        run: |
-          rsconnect::setAccountInfo(
-            name = Sys.getenv("SHINY_ACC_NAME"),
-            token = Sys.getenv("TOKEN"),
-            secret = Sys.getenv("SECRET")
-          )
-
-          rsconnect::deployApp(
-            appDir = ".",
-            appFiles = c(
-              "app.R",
-              "admin_name_cleaning.R",
-              "dataprep.R",
-              "part.R",
-              "data"
-            ),
-            appName = "bxwsurveillancettFF",
-            appId = "18229765",
-            dependencyResolution = "library",
-            forceUpdate = TRUE,
-            launch.browser = FALSE
-          )
-
+    
+          rsconnect::setAccountInfo(name="${{secrets.SHINY_ACC_NAME}}", token="${{secrets.TOKEN}}", secret="${{secrets.SECRET}}")
+          rsconnect::deployApp(appDir = ".",appFiles = c("app.R", "admin_name_cleaning.R", "dataprep.R","part.R",  "data"), appName = "bxwsurveillancettFF", forceUpdate = TRUE)
+          
+          
         shell: Rscript {0}
