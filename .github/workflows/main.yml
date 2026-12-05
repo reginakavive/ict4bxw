@@ -28,7 +28,7 @@ jobs:
           
           install.packages(c('shiny','units','remotes','sp','tidyverse', 'zoo',  'latticeExtra',  'lubridate', 'magrittr', 'httr','jsonlite','magrittr','tools','dplyr',
                    'naniar', 'plotly', 'png',   'rmarkdown', 'scales', 'shiny', 'shinyjs','shinyWidgets','raster','sf','tidyverse','gstat','leaflet','mapview','BH',
-                   'gganimate','ggrepel',  'magick', pagedown, 'readxl','cronR','rsconnect','devtools'
+                   'gganimate','ggrepel', 'gtools', 'magick', 'pagedown', 'bookdown', pagedown, 'readxl','cronR','rsconnect','devtools'
                     ))
           
           
@@ -37,7 +37,7 @@ jobs:
       - name: Import data
         env:
           FIRE_KEY: ${{ secrets.FIRE_KEY }}
-        run: Rscript firebaseimport.R
+        run: Rscript -e 'source("firebaseimport.R"); rm(list = ls(all.names = TRUE)); invisible(gc(full = TRUE))'
         
       - name: Push to shinyapps.io
         run: |          
