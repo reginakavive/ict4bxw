@@ -26,10 +26,10 @@ jobs:
           install.packages("rsconnect")
                     
           
-          install.packages(c('shiny','units','remotes','sp','tidyverse', 'zoo',  'latticeExtra',  'lubridate', 'magrittr', 'httr','jsonlite','magrittr','tools','dplyr',
-                   'naniar', 'plotly', 'png',   'rmarkdown', 'scales', 'shiny', 'shinyjs','shinyWidgets','raster','sf','tidyverse','gstat','leaflet','mapview','BH',
-                   'gganimate','ggrepel', 'gtools', 'magick', 'pagedown', 'bookdown', 'readxl','cronR','rsconnect','devtools'
-                    ))
+          # install.packages(c('shiny','units','remotes','sp','tidyverse', 'zoo',  'latticeExtra',  'lubridate', 'magrittr', 'httr','jsonlite','magrittr','tools','dplyr',
+          #          'naniar', 'plotly', 'png',   'rmarkdown', 'scales', 'shiny', 'shinyjs','shinyWidgets','raster','sf','tidyverse','gstat','leaflet','mapview','BH',
+          #          'gganimate','ggrepel', 'gtools', 'magick', 'pagedown', 'bookdown', 'readxl','cronR','rsconnect','devtools'
+          #           ))
           
           
         shell: Rscript {0}

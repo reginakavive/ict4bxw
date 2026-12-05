@@ -535,160 +535,149 @@ server <- function(input, output, session) {
   output$date2 <- renderText(input$dateRange[2])
   
   # ---- Map ------------------------------------------------------------------
+
   
   output$map <- renderLeaflet({
-    
-    leaflet() %>%
-      addTiles() %>%
-      setView(
-        lng = 29.9,
-        lat = -1.95,
-        zoom = 8
+    d <- filtered_data()
+
+    m <- leaflet(options = leafletOptions(preferCanvas = TRUE)) %>%
+      addTiles(
+        urlTemplate = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png",
+        attribution = paste0(
+          "&copy; <a href=\"https://stadiamaps.com/\" target=\"_blank\">Stadia Maps</a>, ",
+          "&copy; <a href=\"https://openmaptiles.org/\" target=\"_blank\">OpenMapTiles</a>, ",
+          "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> contributors"
+        ),
+        options = tileOptions(maxZoom = 20)
       )
-    
+
+    if (!is.null(rwa_sf)) {
+      m <- m %>% addPolygons(
+        data = rwa_sf,
+        color = "#68766B",
+        weight = 1,
+        opacity = 0.8,
+        fillOpacity = 0.03
+      )
+    }
+
+    if (!is.null(rwad_sf)) {
+      m <- m %>% addPolygons(
+        data = rwad_sf,
+        color = "#8B988E",
+        weight = 0.8,
+        opacity = 0.55,
+        fillOpacity = 0,
+        label = ~NAME_2
+      )
+    }
+
+    # Highlight the selected district.
+    if (!is_all_districts() && !is.null(rwad_sf)) {
+      selected_boundary <- rwad_sf %>%
+        filter(NAME_2 == input$districtfinder)
+
+      if (nrow(selected_boundary) > 0) {
+        m <- m %>% addPolygons(
+          data = selected_boundary,
+          color = "#6FCF62",
+          weight = 3,
+          opacity = 1,
+          fillColor = "#38A84F",
+          fillOpacity = 0.06
+        )
+      }
+    }
+
+    if (nrow(d) > 0) {
+      popup_text <- paste0(
+        "<div style='min-width:190px;line-height:1.45'>",
+        "<div style='font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#AAB5AA;margin-bottom:4px'>Plant diagnosis</div>",
+        "<b>BXW status:</b> ", dplyr::case_when(
+          d$Has.BXW == "YES" ~ "Positive",
+          d$Has.BXW == "NO" ~ "Negative",
+          TRUE ~ "Unknown"
+        ),
+        "<br><b>Date:</b> ", format(d$Date.Created, "%d %b %Y"),
+        if ("District" %in% names(d)) paste0("<br><b>District:</b> ", d$District) else "",
+        if ("Sector" %in% names(d)) paste0("<br><b>Sector:</b> ", d$Sector) else "",
+        "</div>"
+      )
+      d$.popup <- popup_text
+
+      # Keep all diagnosis observations in one main map layer.
+      # Status is still shown by colour, but positive/negative points are not
+      # separated into different overlay groups or layer controls.
+      d$.status <- dplyr::case_when(
+        d$Has.BXW == "YES" ~ "Positive",
+        d$Has.BXW == "NO" ~ "Negative",
+        TRUE ~ "Unknown"
+      )
+
+      diagnosis_palette <- leaflet::colorFactor(
+        palette = c(
+          "Negative" = "#38A84F",
+          "Positive" = "#D94343",
+          "Unknown"  = "#8B988E"
+        ),
+        domain = c("Negative", "Positive", "Unknown")
+      )
+
+      m <- m %>% addCircleMarkers(
+        data = d,
+        lng = ~Longitude,
+        lat = ~Latitude,
+        radius = 4.2,
+        stroke = TRUE,
+        weight = 0.8,
+        color = "#F5F7F4",
+        opacity = 0.65,
+        fillColor = ~diagnosis_palette(.status),
+        fillOpacity = 0.88,
+        popup = ~.popup,
+        group = "Plant diagnoses"
+      )
+
+      legend_values <- c("Negative", "Positive")
+      if (any(d$.status == "Unknown")) {
+        legend_values <- c(legend_values, "Unknown")
+      }
+
+      m <- m %>% addLegend(
+        position = "bottomright",
+        title = "BXW diagnosis",
+        colors = unname(diagnosis_palette(legend_values)),
+        labels = legend_values,
+        opacity = 1
+      )
+    }
+
+    m <- m %>%
+      addScaleBar(position = "bottomleft", options = scaleBarOptions(imperial = FALSE)) %>%
+      addEasyButton(
+        easyButton(
+          icon = "fa-crosshairs",
+          title = "Use my location",
+          onClick = JS("function(btn, map){ map.locate({setView: true, maxZoom: 12}); }")
+        )
+      )
+
+    # Fit the map to the selected geography.
+    target <- NULL
+    if (!is_all_districts() && !is.null(rwad_sf)) {
+      target <- rwad_sf %>% filter(NAME_2 == input$districtfinder)
+    } else if (!is.null(rwa_sf)) {
+      target <- rwa_sf
+    }
+
+    if (!is.null(target) && nrow(target) > 0) {
+      bb <- sf::st_bbox(target)
+      m <- m %>% fitBounds(bb[["xmin"]], bb[["ymin"]], bb[["xmax"]], bb[["ymax"]])
+    }
+
+    m
   })
-  
-  # output$map <- renderLeaflet({
-  #   d <- filtered_data()
-  #   
-  #   m <- leaflet(options = leafletOptions(preferCanvas = TRUE)) %>%
-  #     addTiles(
-  #       urlTemplate = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png",
-  #       attribution = paste0(
-  #         "&copy; <a href=\"https://stadiamaps.com/\" target=\"_blank\">Stadia Maps</a>, ",
-  #         "&copy; <a href=\"https://openmaptiles.org/\" target=\"_blank\">OpenMapTiles</a>, ",
-  #         "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> contributors"
-  #       ),
-  #       options = tileOptions(maxZoom = 20)
-  #     )
-  #   
-  #   if (!is.null(rwa_sf)) {
-  #     m <- m %>% addPolygons(
-  #       data = rwa_sf,
-  #       color = "#68766B",
-  #       weight = 1,
-  #       opacity = 0.8,
-  #       fillOpacity = 0.03
-  #     )
-  #   }
-  #   
-  #   if (!is.null(rwad_sf)) {
-  #     m <- m %>% addPolygons(
-  #       data = rwad_sf,
-  #       color = "#8B988E",
-  #       weight = 0.8,
-  #       opacity = 0.55,
-  #       fillOpacity = 0,
-  #       label = ~NAME_2
-  #     )
-  #   }
-  #   
-  #   # Highlight the selected district.
-  #   if (!is_all_districts() && !is.null(rwad_sf)) {
-  #     selected_boundary <- rwad_sf %>%
-  #       filter(NAME_2 == input$districtfinder)
-  #     
-  #     if (nrow(selected_boundary) > 0) {
-  #       m <- m %>% addPolygons(
-  #         data = selected_boundary,
-  #         color = "#6FCF62",
-  #         weight = 3,
-  #         opacity = 1,
-  #         fillColor = "#38A84F",
-  #         fillOpacity = 0.06
-  #       )
-  #     }
-  #   }
-  #   
-  #   if (nrow(d) > 0) {
-  #     popup_text <- paste0(
-  #       "<div style='min-width:190px;line-height:1.45'>",
-  #       "<div style='font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#AAB5AA;margin-bottom:4px'>Plant diagnosis</div>",
-  #       "<b>BXW status:</b> ", dplyr::case_when(
-  #         d$Has.BXW == "YES" ~ "Positive",
-  #         d$Has.BXW == "NO" ~ "Negative",
-  #         TRUE ~ "Unknown"
-  #       ),
-  #       "<br><b>Date:</b> ", format(d$Date.Created, "%d %b %Y"),
-  #       if ("District" %in% names(d)) paste0("<br><b>District:</b> ", d$District) else "",
-  #       if ("Sector" %in% names(d)) paste0("<br><b>Sector:</b> ", d$Sector) else "",
-  #       "</div>"
-  #     )
-  #     d$.popup <- popup_text
-  #     
-  #     # Keep all diagnosis observations in one main map layer.
-  #     # Status is still shown by colour, but positive/negative points are not
-  #     # separated into different overlay groups or layer controls.
-  #     d$.status <- dplyr::case_when(
-  #       d$Has.BXW == "YES" ~ "Positive",
-  #       d$Has.BXW == "NO" ~ "Negative",
-  #       TRUE ~ "Unknown"
-  #     )
-  #     
-  #     diagnosis_palette <- leaflet::colorFactor(
-  #       palette = c(
-  #         "Negative" = "#38A84F",
-  #         "Positive" = "#D94343",
-  #         "Unknown"  = "#8B988E"
-  #       ),
-  #       domain = c("Negative", "Positive", "Unknown")
-  #     )
-  #     
-  #     m <- m %>% addCircleMarkers(
-  #       data = d,
-  #       lng = ~Longitude,
-  #       lat = ~Latitude,
-  #       radius = 4.2,
-  #       stroke = TRUE,
-  #       weight = 0.8,
-  #       color = "#F5F7F4",
-  #       opacity = 0.65,
-  #       fillColor = ~diagnosis_palette(.status),
-  #       fillOpacity = 0.88,
-  #       popup = ~.popup,
-  #       group = "Plant diagnoses"
-  #     )
-  #     
-  #     legend_values <- c("Negative", "Positive")
-  #     if (any(d$.status == "Unknown")) {
-  #       legend_values <- c(legend_values, "Unknown")
-  #     }
-  #     
-  #     m <- m %>% addLegend(
-  #       position = "bottomright",
-  #       title = "BXW diagnosis",
-  #       colors = unname(diagnosis_palette(legend_values)),
-  #       labels = legend_values,
-  #       opacity = 1
-  #     )
-  #   }
-  #   
-  #   m <- m %>%
-  #     addScaleBar(position = "bottomleft", options = scaleBarOptions(imperial = FALSE)) %>%
-  #     addEasyButton(
-  #       easyButton(
-  #         icon = "fa-crosshairs",
-  #         title = "Use my location",
-  #         onClick = JS("function(btn, map){ map.locate({setView: true, maxZoom: 12}); }")
-  #       )
-  #     )
-  #   
-  #   # Fit the map to the selected geography.
-  #   target <- NULL
-  #   if (!is_all_districts() && !is.null(rwad_sf)) {
-  #     target <- rwad_sf %>% filter(NAME_2 == input$districtfinder)
-  #   } else if (!is.null(rwa_sf)) {
-  #     target <- rwa_sf
-  #   }
-  #   
-  #   if (!is.null(target) && nrow(target) > 0) {
-  #     bb <- sf::st_bbox(target)
-  #     m <- m %>% fitBounds(bb[["xmin"]], bb[["ymin"]], bb[["xmax"]], bb[["ymax"]])
-  #   }
-  #   
-  #   m
-  # })
-  # 
+
   # ---- Chart data -----------------------------------------------------------
   monthly_positive <- reactive({
     d <- filtered_data() %>% filter(Has.BXW == "YES")
