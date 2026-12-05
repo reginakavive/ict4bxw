@@ -21,6 +21,24 @@ jobs:
         with: 
           r-version: '4.4.3'
       
+      - name: Install graphics system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libfreetype6-dev \
+            libpng-dev \
+            libtiff-dev \
+            libjpeg-dev \
+            libwebp-dev \
+            libfontconfig1-dev \
+            libharfbuzz-dev \
+            libfribidi-dev
+
+          pkg-config --modversion \
+            freetype2 libpng libtiff-4 \
+            libjpeg libwebp libwebpmux
+            
       - name: Install dependencies
         run: |
           install.packages("rsconnect")
