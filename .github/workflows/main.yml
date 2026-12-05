@@ -40,11 +40,16 @@ jobs:
         run: Rscript -e 'source("firebaseimport.R"); rm(list = ls(all.names = TRUE)); invisible(gc(full = TRUE))'
         
       - name: Push to shinyapps.io
+        env:
+          SHINY_ACC_NAME: ${{ secrets.SHINY_ACC_NAME }}
+          TOKEN: ${{ secrets.TOKEN }}
+          SECRET: ${{ secrets.SECRET }}
+          
         run: |          
 
     
           rsconnect::setAccountInfo(name="${{secrets.SHINY_ACC_NAME}}", token="${{secrets.TOKEN}}", secret="${{secrets.SECRET}}")
-          rsconnect::deployApp(appDir = ".",appFiles = c("app.R", "admin_name_cleaning.R", "dataprep.R","part.R",  "data"), appName = "bxwsurveillancettFF", forceUpdate = TRUE)
+          rsconnect::deployApp(appDir = ".",appFiles = c("app.R", "admin_name_cleaning.R", "dataprep.R","part.R",  "data"), appName = "bxwsurveillancettFF",dependencyResolution = "library", forceUpdate = TRUE, launch.browser = FALSE)
           
           
         shell: Rscript {0}
