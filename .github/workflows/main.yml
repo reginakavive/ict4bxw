@@ -102,7 +102,7 @@ jobs:
           rsconnect::deployApp(
             appDir = ".",
             manifestPath = "manifest_deploy.json",
-            appId = "18229765",
+            appId = "11839060",
             account = Sys.getenv("SHINY_ACC_NAME"),
             server = "shinyapps.io",
             forceUpdate = TRUE,
