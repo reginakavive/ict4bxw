@@ -57,17 +57,68 @@ jobs:
           FIRE_KEY: ${{ secrets.FIRE_KEY }}
         run: Rscript -e 'source("firebaseimport.R"); rm(list = ls(all.names = TRUE)); invisible(gc(full = TRUE))'
         
+      
       - name: Push to shinyapps.io
         env:
           SHINY_ACC_NAME: ${{ secrets.SHINY_ACC_NAME }}
           TOKEN: ${{ secrets.TOKEN }}
           SECRET: ${{ secrets.SECRET }}
-          
-        run: |          
 
-    
-          rsconnect::setAccountInfo(name="${{secrets.SHINY_ACC_NAME}}", token="${{secrets.TOKEN}}", secret="${{secrets.SECRET}}")
-          rsconnect::deployApp(appDir = ".",appFiles = c("app.R", "admin_name_cleaning.R", "dataprep.R","part.R",  "data"), appName = "bxwsurveillancettFF",dependencyResolution = "library", forceUpdate = TRUE, launch.browser = FALSE)
-          
-          
+        run: |
+          library(jsonlite)
+
+          # Load the working local deployment manifest
+          manifest <- read_json(
+            "manifest.json",
+            simplifyVector = FALSE
+          )
+
+          cat("Target R version:", manifest$platform, "\n")
+          cat("Target packages:", length(manifest$packages), "\n")
+
+          # Verify that all deployment files exist
+          files <- names(manifest$files)
+
+          missing <- files[!file.exists(files)]
+
+          if (length(missing) > 0) {
+            stop(
+              "Missing deployment files: ",
+              paste(missing, collapse = ", ")
+            )
+          }
+
+          # Refresh file checksums after Firebase import
+          checksums <- tools::md5sum(files)
+
+          for (f in files) {
+            manifest$files[[f]]$checksum <-
+              unname(checksums[[f]])
+          }
+
+          # Preserve package versions but update file checksums
+          write_json(
+            manifest,
+            "manifest_deploy.json",
+            auto_unbox = TRUE,
+            pretty = TRUE,
+            null = "null"
+          )
+
+          rsconnect::setAccountInfo(
+            name = Sys.getenv("SHINY_ACC_NAME"),
+            token = Sys.getenv("TOKEN"),
+            secret = Sys.getenv("SECRET")
+          )
+
+          rsconnect::deployApp(
+            appDir = ".",
+            manifestPath = "manifest_deploy.json",
+            appId = "18229765",
+            account = Sys.getenv("SHINY_ACC_NAME"),
+            server = "shinyapps.io",
+            forceUpdate = TRUE,
+            launch.browser = FALSE
+          )
+
         shell: Rscript {0}
