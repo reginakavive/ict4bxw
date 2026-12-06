@@ -5115,20 +5115,14 @@
     }
   },
   "files": {
-    ".github/workflows/main.yml": {
-      "checksum": "37d7311acff501cb7f6c84269b52f303"
-    },
-    ".github/workflows/main2.yml": {
-      "checksum": "c3bf934df54feb9e149e49854f276bcf"
-    },
     "admin_name_cleaning.R": {
-      "checksum": "de64149fee6c0f0ad3c41d4b3b48c721"
+      "checksum": "71097f2aa0245a67fb124abc16f14150"
     },
     "app.R": {
-      "checksum": "e3f2f18a74004e45a43646981269e414"
+      "checksum": "91cd22f3c2a282950a11c25b91dc26ce"
     },
     "data/Diagnosis_result_Direct.csv": {
-      "checksum": "0a0d63b94415a0d956d637315dc6f49b"
+      "checksum": "a05f17054f0de0d155e0ef7c15c44eab"
     },
     "data/footer.png": {
       "checksum": "e4b6877b48fdfc7be84604675c1146cb"
@@ -5227,10 +5221,7 @@
       "checksum": "d54640922a42c28005792eba0ae50584"
     },
     "data/report.Rmd": {
-      "checksum": "dcd6f40a23e1b46195f97df6aed6f64e"
-    },
-    "data/reportold.Rmd": {
-      "checksum": "60e30394e2648f7d95cd977e7b981383"
+      "checksum": "a0fd4fabe138b155085d3f964ced7e99"
     },
     "data/schema.ini": {
       "checksum": "743730eaf9db8ad9b01f9f10c8119bee"
@@ -5302,280 +5293,10 @@
       "checksum": "96802d0760ca9b36d6d220c6ae76d191"
     },
     "dataprep.R": {
-      "checksum": "f64384e9d35f0cbba5ab40262b4135dc"
-    },
-    "deploy.R": {
-      "checksum": "ac2bef9c4c3c18d3f847a961f8284c2c"
-    },
-    "firebaseimport.R": {
-      "checksum": "d00427702747429530ffbea07d71812f"
-    },
-    "GIF/gif.R": {
-      "checksum": "399605f192774b49cf6a0c01f1698d6b"
-    },
-    "GIF/plots/plotmonthly/readme.txt": {
-      "checksum": "158d2c22035720b48c14d789a65977ae"
-    },
-    "Incidence sms alert/Alert_sectors_clean.R": {
-      "checksum": "e2c7ced1c8b6accb607dc9c81b0dbb8b"
-    },
-    "Incidence sms alert/output/QuarterlyIncidenceResults.2023-11.csv": {
-      "checksum": "83416c985ffdfdbcdbea5e54c74f3586"
-    },
-    "Incidence sms alert/readme.txt": {
-      "checksum": "dd7acc88ee2c9e9e703babe7aeed8436"
+      "checksum": "7fa40e401541242e017a4d75917378de"
     },
     "part.R": {
       "checksum": "979a783720159b08565e8f0f044c140a"
-    },
-    "readme.txt": {
-      "checksum": "64ee70176501f3a0dce9abb803dc8eba"
-    },
-    "website_dashboard/website/assets/css/style.css": {
-      "checksum": "c20b1c595f0ae671706e85aa076cdbb8"
-    },
-    "website_dashboard/website/assets/img/apple-touch-icon.PNG": {
-      "checksum": "73f8e8e520d41896901feeeb0eae38e1"
-    },
-    "website_dashboard/website/assets/img/bxw2123.gif": {
-      "checksum": "ee70f3320d628d15da04c72095015828"
-    },
-    "website_dashboard/website/assets/img/controlsites.gif": {
-      "checksum": "bfb9be02192176f0e79149478c95d3c5"
-    },
-    "website_dashboard/website/assets/img/favicon.PNG": {
-      "checksum": "73f8e8e520d41896901feeeb0eae38e1"
-    },
-    "website_dashboard/website/assets/img/giz-bmz.png": {
-      "checksum": "46191eb515918668a04b9033f31c11e9"
-    },
-    "website_dashboard/website/assets/img/partners.JPG": {
-      "checksum": "4e271fb13a2ac09c84518e4e1f241320"
-    },
-    "website_dashboard/website/assets/js/main.js": {
-      "checksum": "f437f34f2595f151aa75dc43b5742c36"
-    },
-    "website_dashboard/website/assets/readme": {
-      "checksum": "68b329da9893e34099c7d8ad5cb9c940"
-    },
-    "website_dashboard/website/assets/vendor/animate.css/animate.compat.css": {
-      "checksum": "9bb18ac93ea35cc03e71691c4af09568"
-    },
-    "website_dashboard/website/assets/vendor/animate.css/animate.css": {
-      "checksum": "cf2741a3a7ea8427ade651533a54ef1b"
-    },
-    "website_dashboard/website/assets/vendor/animate.css/animate.min.css": {
-      "checksum": "c0be8e53226ac34833fd9b5dbc01ebc5"
-    },
-    "website_dashboard/website/assets/vendor/aos/aos.css": {
-      "checksum": "847da8fca8060ca1a70f976aab1210b9"
-    },
-    "website_dashboard/website/assets/vendor/aos/aos.js": {
-      "checksum": "d3718e34eeb0355be8e3179a2e2bccb7"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap-icons/bootstrap-icons.css": {
-      "checksum": "ea83ae92c684331d2096c4d3306a04de"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap-icons/bootstrap-icons.json": {
-      "checksum": "9c05cc16dfd125751f9c4ab0a6294fe7"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff": {
-      "checksum": "7fb23f3b56a834d9dcf615b5e7c78da8"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2": {
-      "checksum": "e07b538aa51b6fa77f32828af21cb591"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap-icons/index.html": {
-      "checksum": "5bd0231cfd71c50c8c78bb4323da253b"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.css": {
-      "checksum": "cf899c195cc89ca44260188a3fed4812"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.css.map": {
-      "checksum": "a4eb69f381bc7b999ab14dcfb0efc2d0"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.min.css": {
-      "checksum": "9aebe9cf14461196a9328153b6ee99c4"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.min.css.map": {
-      "checksum": "7f3903bb8598481720ebdf41871729ad"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.rtl.css": {
-      "checksum": "5d51182ab80b6b6663f80eed22277155"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.rtl.css.map": {
-      "checksum": "450e176760f4e7076608301be256b97b"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.rtl.min.css": {
-      "checksum": "b1d4aae859210b344e9f8d788d09d86b"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-grid.rtl.min.css.map": {
-      "checksum": "9c513f8c92e8349ac5c53f82560e2fcc"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.css": {
-      "checksum": "805f7738f7de673f1dc39c549f034157"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.css.map": {
-      "checksum": "cb963247ca596cb9cdd274b45e60c51d"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.min.css": {
-      "checksum": "5925bf20605ca4f29c5e2c1534677165"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.min.css.map": {
-      "checksum": "9145e8bfaab5da60f7597f14dc3df48c"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.rtl.css": {
-      "checksum": "dcae73d819a339ba3d6e648f38ed9e39"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.rtl.css.map": {
-      "checksum": "35a012269edc48e2bf014454bb1a3945"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.rtl.min.css": {
-      "checksum": "48d2515c394ecf3b10b81a64a4acfd57"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-reboot.rtl.min.css.map": {
-      "checksum": "d86e44129126084428a3cc92301739bb"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.css": {
-      "checksum": "ce630c48b6c76b26f5a4938acc87df5e"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.css.map": {
-      "checksum": "7b8e4e64b5304ae1798d4c0945c00b30"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.min.css": {
-      "checksum": "a35a29ce7d65f08821b7a515edc5d5aa"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.min.css.map": {
-      "checksum": "e4d4e76abc6f60150a3c3add50c0a048"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.rtl.css": {
-      "checksum": "7c8346b318321e3101bd89205c48cd8c"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.rtl.css.map": {
-      "checksum": "4ad7c88ffe2b95f51ca9280acca48e1c"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.rtl.min.css": {
-      "checksum": "048af6e1c02b736476794b35fcf2ecde"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap-utilities.rtl.min.css.map": {
-      "checksum": "178606d53e6760a7216eaf4422737160"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.css": {
-      "checksum": "4cb97a7c9e16622e894b9613e79a3ec0"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.css.map": {
-      "checksum": "1e1403b4db1d4b8426989bb2602fb845"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.min.css": {
-      "checksum": "6e2d21c4bb5a16188f5b492084fdedcb"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.min.css.map": {
-      "checksum": "c48fe844f1ac309b963dec220cad4326"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.rtl.css": {
-      "checksum": "9308d12a43ecde8bdde3cbed5d0f8c71"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.rtl.css.map": {
-      "checksum": "5552892ca514d802a38a5058f6cca5cb"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.rtl.min.css": {
-      "checksum": "5f9272d42108fd71b7f733c46d3270de"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/css/bootstrap.rtl.min.css.map": {
-      "checksum": "a346b256320f730ed9b495c36e967b9e"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.bundle.js": {
-      "checksum": "9a9fba8b21dad0bc4b2cba6ee914b87f"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.bundle.js.map": {
-      "checksum": "8798737ad8c76ef0e863532ce38299ad"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.bundle.min.js": {
-      "checksum": "f970785504fd6faaac76f6c3ad8a92c2"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.bundle.min.js.map": {
-      "checksum": "c904be4184f5b32278befd85edb526c4"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.esm.js": {
-      "checksum": "db7a4892ad99a7284b85f5cbf2741b19"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.esm.js.map": {
-      "checksum": "32001e141fbe2f9f9410ec10d8650a4e"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.esm.min.js": {
-      "checksum": "a161b4751f032db36fff231d588a4f1c"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.esm.min.js.map": {
-      "checksum": "0b17d72567e538a3d6fec7849b6e571d"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.js": {
-      "checksum": "b38ad66233d951b97b32d03cb8d042dd"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.js.map": {
-      "checksum": "98e3e9170c554a07f3a8bb54e5355f26"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.min.js": {
-      "checksum": "65278447595c3d1496ae89ea33039163"
-    },
-    "website_dashboard/website/assets/vendor/bootstrap/js/bootstrap.min.js.map": {
-      "checksum": "b3d5e224e7d0fe9b50d78af1ffe98f45"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/css/animations.css": {
-      "checksum": "2c0319e25c5cb233f4c6cf5e69d83fa3"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/css/boxicons.css": {
-      "checksum": "22c1740c59ba66d14a1faf1fe5664962"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/css/boxicons.min.css": {
-      "checksum": "0ad3506ed6b1e7942657f8d6e650bdd7"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/css/transformations.css": {
-      "checksum": "d5afab8d6fa009e5bf06744ef93003f1"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/fonts/boxicons.eot": {
-      "checksum": "342c527555cfdb9d35b5dd5629b3fa37"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/fonts/boxicons.svg": {
-      "checksum": "7d33eeaa8ced271f7d0cf9094dbda531"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/fonts/boxicons.ttf": {
-      "checksum": "8829e87f7fef25fef075707895401297"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/fonts/boxicons.woff": {
-      "checksum": "86708f260a765d37cce51959dc4c097d"
-    },
-    "website_dashboard/website/assets/vendor/boxicons/fonts/boxicons.woff2": {
-      "checksum": "b5e3cc0c6aa650c9e3ba523df059dc17"
-    },
-    "website_dashboard/website/assets/vendor/glightbox/css/glightbox.css": {
-      "checksum": "7f198904201ba21a902a36808228c545"
-    },
-    "website_dashboard/website/assets/vendor/glightbox/css/glightbox.min.css": {
-      "checksum": "f69035b3cab21535649707f30303196f"
-    },
-    "website_dashboard/website/assets/vendor/glightbox/js/glightbox.js": {
-      "checksum": "719f03c3475d6ebe476e2481799becbf"
-    },
-    "website_dashboard/website/assets/vendor/glightbox/js/glightbox.min.js": {
-      "checksum": "3a40d59d5244ad9921c81ca45f3ac8e7"
-    },
-    "website_dashboard/website/assets/vendor/isotope-layout/isotope.pkgd.js": {
-      "checksum": "31ee5319f1ba1e8246a10042545e6ebd"
-    },
-    "website_dashboard/website/assets/vendor/isotope-layout/isotope.pkgd.min.js": {
-      "checksum": "5fb7c19c9c51cfb99f5ff942629f0f21"
-    },
-    "website_dashboard/website/assets/vendor/php-email-form/validate.js": {
-      "checksum": "2e42d48f58bd3c4eec827e1783cfcb30"
-    },
-    "website_dashboard/website/assets/vendor/swiper/swiper-bundle.min.css": {
-      "checksum": "6b25d43cf427965e8fd12b38a96115e7"
-    },
-    "website_dashboard/website/assets/vendor/swiper/swiper-bundle.min.js": {
-      "checksum": "250b5a4d9584f2adbefd0ba5fa50c166"
-    },
-    "website_dashboard/website/index.html": {
-      "checksum": "bd9350ddfea88b07ffba73af59dc1639"
     }
   },
   "users": null
